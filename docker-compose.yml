@@ -11,5 +11,5 @@ services:
   frontend:
     build: ./frontend
     depends_on: [api]
-    ports: ["4200:80"]
+    ports: ["80:80"]
     restart: unless-stopped
