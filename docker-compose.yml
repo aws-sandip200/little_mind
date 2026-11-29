@@ -1,0 +1,15 @@
+services:
+  api:
+    build: ./backend
+    environment:
+      SUPABASE_DB_URL: ${SUPABASE_DB_URL}
+      SUPABASE_DB_USER: ${SUPABASE_DB_USER}
+      SUPABASE_DB_PASSWORD: ${SUPABASE_DB_PASSWORD}
+      LITTLEMIND_JWT_SECRET: ${LITTLEMIND_JWT_SECRET}
+    ports: ["8080:8080"]
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    depends_on: [api]
+    ports: ["4200:80"]
+    restart: unless-stopped
