@@ -1,0 +1,41 @@
+{
+  "name": "LittleMind - Angular 17 / Java 21",
+  "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "21",
+      "installMaven": true,
+      "mavenVersion": "3.9.9"
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20",
+      "nodeGypDependencies": false
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "forwardPorts": [80, 4200, 8080],
+  "portsAttributes": {
+    "80": {
+      "label": "LittleMind Web App",
+      "onAutoForward": "openBrowser"
+    },
+    "4200": {
+      "label": "LittleMind Angular Dev Server",
+      "onAutoForward": "notify"
+    },
+    "8080": {
+      "label": "LittleMind Spring Boot API",
+      "onAutoForward": "notify"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Angular.ng-template",
+        "vscjava.vscode-java-pack",
+        "vmware.vscode-spring-boot",
+        "redhat.vscode-yaml"
+      ]
+    }
+  }
+}
