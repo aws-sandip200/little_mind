@@ -20,14 +20,28 @@ LittleMind supports educational observation and family wellness conversations. I
 
 Initial application foundation. See `docs/implementation-status.md` for implemented modules and remaining work. Never place Supabase service-role credentials in the browser. Protected data access is mediated by the Spring API.
 
-## Quick start — Docker
+## Quick start — frontend demo (no backend)
+
+Run the standalone mock dashboard without Supabase, JWT secrets, or the Spring Boot API:
+
+```bash
+docker compose -f docker-compose.mock.yml up --build -d
+```
+
+Open `http://localhost:80`. All dashboard metrics and observations are fictional demo data. Stop it with:
+
+```bash
+docker compose -f docker-compose.mock.yml down
+```
+
+For Angular development mode instead, run `bash .devcontainer/post-create.sh` and then `bash scripts/codex-start.sh`; forward port `4200`.
+
+## Full stack (when database is configured)
 
 1. Copy `.env.example` to `.env` and set Supabase database connection values and JWT secret.
-2. Configure Supabase project URL and anon key for the Angular public environment only if using Supabase client-side public features. The current API-first design does not require a service-role key in Angular.
-3. Start the API and frontend with `docker compose up --build`.
-4. Open the web app at `http://localhost:80`.
-5. The API health endpoint is `http://localhost:8080/api/v1/health`.
-6. Apply migrations through Flyway on API startup.
+2. Start the API and frontend with `docker compose up --build`.
+3. Open the web app at `http://localhost:80`; the API health endpoint is `http://localhost:8080/api/v1/health`.
+4. Apply migrations through Flyway on API startup.
 
 See `docs/windows-setup.md` for Windows instructions.
 
