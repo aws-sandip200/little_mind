@@ -1,0 +1,41 @@
+# LittleMind
+
+A multi-tenant early-years school observation and family engagement platform for children aged 18 months to 6 years.
+
+## Technology
+
+- Java 21 and Spring Boot 3.5 (modular monolith)
+- Angular 17 standalone application
+- Supabase PostgreSQL and Supabase Storage
+- Spring Security JWT authentication
+- Flyway database migrations
+- Docker Compose for local development
+
+## Product principles
+
+LittleMind supports educational observation and family wellness conversations. It is not a medical, developmental, or nutritional diagnostic system. Scores are deterministic and transparent; supportive developmental bands are used instead of IQ-style grades. Allergy exclusions are hard safety constraints.
+
+## Repository status
+
+Initial application foundation. See `docs/implementation-status.md` for implemented modules and remaining work. Never place Supabase service-role credentials in the browser. Protected data access is mediated by the Spring API.
+
+## Quick start
+
+1. Copy `.env.example` to `.env` and set Supabase database connection values and JWT secret.
+2. Configure Supabase project URL and anon key for the Angular public environment only if using Supabase client-side public features. The current API-first design does not require a service-role key in Angular.
+3. Start the API and frontend with `docker compose up --build`.
+4. Apply migrations through Flyway on API startup.
+
+See `docs/windows-setup.md` for Windows instructions.
+
+## Safety and privacy
+
+- Every tenant-owned query must be scoped using the school identity resolved from the verified JWT.
+- Child identifiers in logs must be opaque UUIDs; do not log names, dates of birth, guardian contacts, or photos.
+- Allergy-safe food suggestions must exclude all allergens recorded for a child.
+- Offline classroom writes must carry a UUIDv4 `client_event_id` and be idempotent.
+- Parent/guardian consent and access controls are required before child data is collected or shared.
+
+## License
+
+Private project. Add a license only after deciding the intended distribution terms.
