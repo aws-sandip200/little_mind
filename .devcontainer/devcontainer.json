@@ -13,11 +13,15 @@
     }
   },
   "postCreateCommand": "bash .devcontainer/post-create.sh",
-  "forwardPorts": [4200, 8080],
+  "forwardPorts": [80, 4200, 8080],
   "portsAttributes": {
-    "4200": {
-      "label": "LittleMind Angular",
+    "80": {
+      "label": "LittleMind Web App",
       "onAutoForward": "openBrowser"
+    },
+    "4200": {
+      "label": "LittleMind Angular Dev Server",
+      "onAutoForward": "notify"
     },
     "8080": {
       "label": "LittleMind Spring Boot API",
