@@ -20,12 +20,14 @@ LittleMind supports educational observation and family wellness conversations. I
 
 Initial application foundation. See `docs/implementation-status.md` for implemented modules and remaining work. Never place Supabase service-role credentials in the browser. Protected data access is mediated by the Spring API.
 
-## Quick start — local Docker
+## Quick start — Docker
 
 1. Copy `.env.example` to `.env` and set Supabase database connection values and JWT secret.
 2. Configure Supabase project URL and anon key for the Angular public environment only if using Supabase client-side public features. The current API-first design does not require a service-role key in Angular.
 3. Start the API and frontend with `docker compose up --build`.
-4. Apply migrations through Flyway on API startup.
+4. Open the web app at `http://localhost:80`.
+5. The API health endpoint is `http://localhost:8080/api/v1/health`.
+6. Apply migrations through Flyway on API startup.
 
 See `docs/windows-setup.md` for Windows instructions.
 
@@ -33,13 +35,13 @@ See `docs/windows-setup.md` for Windows instructions.
 
 A reusable cloud/devcontainer setup is included:
 
-- `.devcontainer/devcontainer.json` — Java 21, Maven 3.9.9, Node.js 20 and forwarded ports.
+- `.devcontainer/devcontainer.json` — Java 21, Maven 3.9.9, Node.js 20 and forwarded ports 80, 4200 and 8080.
 - `.devcontainer/post-create.sh` — installs frontend dependencies and warms Maven dependencies.
 - `scripts/codex-start.sh` — starts Angular and starts the API only when Supabase/JWT variables are configured.
 - `scripts/codex-test.sh` — runs the Angular production build and Maven tests.
 - `docs/codex-cloud-setup.md` — instructions for creating and publishing a Codex Cloud environment and configuring secrets.
 
-Open ChatGPT **Work in → Cloud → Create environment**, select this repository, and follow the setup guide. Add database credentials only through Codex Cloud environment variables; never commit them. Forward ports 4200 (frontend) and 8080 (API) for previews.
+The Docker Compose frontend container listens on port 80. The Angular development server listens on port 4200; the Spring Boot API listens on port 8080. Open ChatGPT **Work in → Cloud → Create environment**, select this repository, and follow the setup guide. Add database credentials only through environment variables; never commit them.
 
 ## Safety and privacy
 
