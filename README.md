@@ -4,12 +4,13 @@ A multi-tenant early-years school observation and family engagement platform for
 
 ## Technology
 
-- Java 21 and Spring Boot 3.5 (modular monolith)
+- Java 21 and Spring Boot 3.3.5 (modular monolith)
 - Angular 17 standalone application
 - Supabase PostgreSQL and Supabase Storage
-- Spring Security JWT authentication
+- Spring Security JWT resource-server support
 - Flyway database migrations
 - Docker Compose for local development
+- Codex Cloud / devcontainer setup (Node.js 20, Maven 3.9.9)
 
 ## Product principles
 
@@ -19,7 +20,7 @@ LittleMind supports educational observation and family wellness conversations. I
 
 Initial application foundation. See `docs/implementation-status.md` for implemented modules and remaining work. Never place Supabase service-role credentials in the browser. Protected data access is mediated by the Spring API.
 
-## Quick start
+## Quick start — local Docker
 
 1. Copy `.env.example` to `.env` and set Supabase database connection values and JWT secret.
 2. Configure Supabase project URL and anon key for the Angular public environment only if using Supabase client-side public features. The current API-first design does not require a service-role key in Angular.
@@ -27,6 +28,18 @@ Initial application foundation. See `docs/implementation-status.md` for implemen
 4. Apply migrations through Flyway on API startup.
 
 See `docs/windows-setup.md` for Windows instructions.
+
+## Codex Cloud development
+
+A reusable cloud/devcontainer setup is included:
+
+- `.devcontainer/devcontainer.json` — Java 21, Maven 3.9.9, Node.js 20 and forwarded ports.
+- `.devcontainer/post-create.sh` — installs frontend dependencies and warms Maven dependencies.
+- `scripts/codex-start.sh` — starts Angular and starts the API only when Supabase/JWT variables are configured.
+- `scripts/codex-test.sh` — runs the Angular production build and Maven tests.
+- `docs/codex-cloud-setup.md` — instructions for creating and publishing a Codex Cloud environment and configuring secrets.
+
+Open ChatGPT **Work in → Cloud → Create environment**, select this repository, and follow the setup guide. Add database credentials only through Codex Cloud environment variables; never commit them. Forward ports 4200 (frontend) and 8080 (API) for previews.
 
 ## Safety and privacy
 
